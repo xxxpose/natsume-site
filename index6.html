@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>夏目友人帐 | 留言板</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">留</span>
+      <span>
+        <strong>留言板</strong>
+        <em>Message Board</em>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="index2.html">人物</a>
+      <a href="index3.html">剧情</a>
+      <a href="index4.html">妖怪世界</a>
+      <a href="index5.html">图片墙</a>
+      <a class="active" href="index6.html">留言板</a>
+      <a href="index9.html">登录</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="sub-hero wide reveal">
+      <img src="media/images/official-jacket-02.jpg" alt="夏目友人帐图书室视觉图">
+      <div>
+        <p class="eyebrow">Message Board</p>
+        <h1>写下你最喜欢的人物、妖怪，或那一集打动你的原因。</h1>
+        <p>
+          可以写下你喜欢的角色、想再看的故事，或者某一句让你记了很久的话。
+          留言会保存在当前浏览器里，再次打开时仍能看见。
+        </p>
+      </div>
+    </section>
+
+    <section class="message-board reveal">
+      <form id="messageForm" class="message-form">
+        <label>
+          昵称
+          <input id="messageName" type="text" maxlength="16" placeholder="例如：喜欢猫咪老师的人" required>
+        </label>
+        <label>
+          你想留言的内容
+          <textarea id="messageText" maxlength="220" rows="5" placeholder="写下你喜欢的角色、妖怪故事或观看感受..." required></textarea>
+        </label>
+        <div class="message-actions">
+          <button class="form-button primary" type="submit">发布留言</button>
+          <button class="form-button" id="clearMessages" type="button">清空留言</button>
+        </div>
+      </form>
+
+      <aside class="message-panel">
+        <div class="message-panel-head">
+          <h2>留言列表</h2>
+          <span id="messageCount">0 条</span>
+        </div>
+        <div id="messageList" class="message-list" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <section class="quote-wall reveal">
+      <div class="section-head">
+        <p class="eyebrow">写在页边</p>
+        <h1>像写在友人帐页边的几句话</h1>
+        <p>它们不是生硬的口号，更像看完某一集后，会轻轻留在纸页边上的心情。</p>
+      </div>
+      <div class="quote-grid">
+        <blockquote>
+          <small>写给重逢</small>
+          <p>只要还有想见的人，路就不算走到尽头。</p>
+        </blockquote>
+        <blockquote>
+          <small>写给友人帐</small>
+          <p>友人帐里留下的不是名字本身，而是有人认真相遇过的证明。</p>
+        </blockquote>
+        <blockquote>
+          <small>写给等待</small>
+          <p>有些等待并不喧哗，它只是安安静静地留在风里，等一句迟来的回应。</p>
+        </blockquote>
+        <blockquote>
+          <small>写给温柔</small>
+          <p>夏目的温柔，不是毫无防备，而是明知道会受伤，还是愿意先听完对方的话。</p>
+        </blockquote>
+        <blockquote>
+          <small>写给被记住</small>
+          <p>能被谁轻轻记住一点点，孤独就会松开一点点。</p>
+        </blockquote>
+        <blockquote>
+          <small>写给告别</small>
+          <p>真正被归还的，不只是名字，还有那些迟到了很久的心意。</p>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>留言会保存在当前浏览器；图片素材参考：<a href="https://www.aniplex.co.jp/natsume/season7/" target="_blank" rel="noreferrer">Aniplex《夏目友人帐 漆》官方页面</a>。</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

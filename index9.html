@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>夏目友人帐 | 登录</title>
+  <meta name="description" content="夏目友人帐主题网站的登录注册入口，可用邮箱在本地浏览器保存账号状态。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">名</span>
+      <span>
+        <strong>登录与名字</strong>
+        <em>Account</em>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="index2.html">人物</a>
+      <a href="index3.html">剧情</a>
+      <a href="index4.html">妖怪世界</a>
+      <a href="index5.html">图片墙</a>
+      <a href="index6.html">留言板</a>
+      <a class="active" href="index9.html">登录</a>
+    </nav>
+  </header>
+
+  <main class="page-main auth-page">
+    <section class="auth-hero reveal">
+      <div>
+        <p class="eyebrow">Your Page</p>
+        <h1>把喜欢的故事，留在自己的名字下面。</h1>
+        <p>
+          现在先把名字保存在当前浏览器里：邮箱注册和登录可以记录个人留言与收藏状态。
+          如果以后真的接入 QQ 或邮箱验证码登录，就需要后端服务来处理授权、验证码和账号安全。
+        </p>
+      </div>
+      <img src="media/images/friend-book-scene.png" alt="友人帐剧中画面">
+    </section>
+
+    <section class="auth-shell reveal delay-1">
+      <aside class="auth-art">
+        <img src="media/images/madara-true-form.jpg" alt="斑的真身守护夏目">
+        <div class="auth-art-copy">
+          <span>Book of Friends</span>
+          <h2>不是简单的账号，而是一页属于你的友人帐。</h2>
+          <p>
+            登录后可以在浏览器里记住昵称。留言板、角色收藏、观看路线这些功能以后都可以围绕这个身份继续扩展。
+          </p>
+        </div>
+      </aside>
+
+      <section class="auth-panel" aria-label="登录注册面板">
+        <div class="auth-tabs" role="tablist" aria-label="登录方式">
+          <button class="active" type="button" data-auth-tab="login">邮箱登录</button>
+          <button type="button" data-auth-tab="register">注册账号</button>
+        </div>
+
+        <form id="loginForm" class="auth-form" data-auth-panel="login">
+          <label>
+            邮箱
+            <input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
+          </label>
+          <label>
+            密码
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="输入你的密码" required>
+          </label>
+          <button class="form-button primary" type="submit">登录</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden" data-auth-panel="register">
+          <label>
+            昵称
+            <input id="registerName" type="text" maxlength="16" autocomplete="nickname" placeholder="例如：想见子狐的人" required>
+          </label>
+          <label>
+            邮箱
+            <input id="registerEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
+          </label>
+          <label>
+            密码
+            <input id="registerPassword" type="password" minlength="6" autocomplete="new-password" placeholder="至少 6 位" required>
+          </label>
+          <button class="form-button primary" type="submit">注册并登录</button>
+        </form>
+
+        <div class="auth-divider"><span>或者</span></div>
+        <button id="qqLogin" class="qq-login" type="button">
+          <span>QQ</span>
+          使用 QQ 登录
+        </button>
+
+        <p id="authFeedback" class="auth-feedback" aria-live="polite"></p>
+
+        <div id="authSession" class="auth-session" hidden>
+          <div>
+            <span>当前名字</span>
+            <strong id="sessionName">未登录</strong>
+            <small id="sessionEmail"></small>
+          </div>
+          <button id="logoutButton" class="form-button" type="button">退出</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="auth-notes reveal">
+      <article>
+        <span>邮箱登录</span>
+        <p>当前版本只在浏览器本地保存账号，不会把信息发送到服务器。</p>
+      </article>
+      <article>
+        <span>QQ 登录</span>
+        <p>真实接入需要申请 QQ 互联应用、配置回调地址，并由后端换取 access token，纯静态页不能安全完成这一步。</p>
+      </article>
+      <article>
+        <span>后续扩展</span>
+        <p>登录状态可以继续和留言板、喜欢的角色、想看的季度、妖怪故事收藏关联起来。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>图片素材参考《夏目友人帐》公开视觉资料；账号数据仅保存在当前浏览器。</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
