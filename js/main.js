@@ -21,7 +21,27 @@ const messageText = document.querySelector("#messageText");
 const messageList = document.querySelector("#messageList");
 const messageCount = document.querySelector("#messageCount");
 const clearMessages = document.querySelector("#clearMessages");
+const messageIdentity = document.querySelector("#messageIdentity");
+const messageNameField = document.querySelector("#messageNameField");
 const storageKey = "natsume-message-board";
+const authUsersKey = "natsume-auth-users";
+const authSessionKey = "natsume-auth-session";
+const authTabs = document.querySelectorAll("[data-auth-tab]");
+const authPanels = document.querySelectorAll("[data-auth-panel]");
+const loginForm = document.querySelector("#loginForm");
+const registerForm = document.querySelector("#registerForm");
+const authFeedback = document.querySelector("#authFeedback");
+const authSession = document.querySelector("#authSession");
+const sessionName = document.querySelector("#sessionName");
+const sessionEmail = document.querySelector("#sessionEmail");
+const logoutButton = document.querySelector("#logoutButton");
+const qqLogin = document.querySelector("#qqLogin");
+const authControls = document.querySelector("#authControls");
+const authLoggedIntro = document.querySelector("#authLoggedIntro");
+const authPanel = document.querySelector(".auth-panel");
+const authInputs = document.querySelectorAll(".auth-form input");
+const passwordToggles = document.querySelectorAll("[data-password-toggle]");
+const xiaoheiCharacter = document.querySelector("#xiaoheiCharacter");
 
 function getMessages() {
   try {
@@ -33,6 +53,32 @@ function getMessages() {
 
 function saveMessages(messages) {
   localStorage.setItem(storageKey, JSON.stringify(messages));
+}
+
+function getAuthSession() {
+  try {
+    return JSON.parse(localStorage.getItem(authSessionKey));
+  } catch {
+    return null;
+  }
+}
+
+function syncMessageIdentity() {
+  if (!messageForm || !messageName || !messageNameField || !messageIdentity) return;
+
+  const session = getAuthSession();
+  if (!session) {
+    messageIdentity.hidden = true;
+    messageNameField.hidden = false;
+    messageName.required = true;
+    return;
+  }
+
+  messageName.value = session.name;
+  messageName.required = false;
+  messageNameField.hidden = true;
+  messageIdentity.hidden = false;
+  messageIdentity.innerHTML = `以 <strong>${session.name}</strong> 的名字留言。`;
 }
 
 function renderMessages() {
@@ -74,11 +120,13 @@ function renderMessages() {
 
 if (messageForm) {
   renderMessages();
+  syncMessageIdentity();
 
   messageForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const name = messageName.value.trim();
+    const session = getAuthSession();
+    const name = session ? session.name : messageName.value.trim();
     const text = messageText.value.trim();
     if (!name || !text) return;
 
@@ -95,7 +143,9 @@ if (messageForm) {
     });
 
     saveMessages(messages.slice(0, 30));
-    messageForm.reset();
+    messageText.value = "";
+    if (!session) messageName.value = "";
+    syncMessageIdentity();
     renderMessages();
   });
 }
@@ -106,19 +156,6 @@ if (clearMessages) {
     renderMessages();
   });
 }
-
-const authUsersKey = "natsume-auth-users";
-const authSessionKey = "natsume-auth-session";
-const authTabs = document.querySelectorAll("[data-auth-tab]");
-const authPanels = document.querySelectorAll("[data-auth-panel]");
-const loginForm = document.querySelector("#loginForm");
-const registerForm = document.querySelector("#registerForm");
-const authFeedback = document.querySelector("#authFeedback");
-const authSession = document.querySelector("#authSession");
-const sessionName = document.querySelector("#sessionName");
-const sessionEmail = document.querySelector("#sessionEmail");
-const logoutButton = document.querySelector("#logoutButton");
-const qqLogin = document.querySelector("#qqLogin");
 
 function getAuthUsers() {
   try {
@@ -132,18 +169,23 @@ function saveAuthUsers(users) {
   localStorage.setItem(authUsersKey, JSON.stringify(users));
 }
 
-function getAuthSession() {
-  try {
-    return JSON.parse(localStorage.getItem(authSessionKey));
-  } catch {
-    return null;
-  }
-}
-
 function setAuthFeedback(text, type = "") {
   if (!authFeedback) return;
   authFeedback.textContent = text;
   authFeedback.className = `auth-feedback ${type}`.trim();
+}
+
+function setAuthPose(pose) {
+  document.body.classList.remove("auth-email-focus", "auth-password-focus", "auth-peek", "auth-error", "auth-done");
+  if (pose) document.body.classList.add(pose);
+}
+
+function setPasswordPose(input) {
+  if (!input || input.type !== "text") {
+    setAuthPose("auth-password-focus");
+    return;
+  }
+  setAuthPose("auth-peek");
 }
 
 function saveAuthSession(user) {
@@ -159,11 +201,61 @@ function renderAuthSession() {
 
   const session = getAuthSession();
   authSession.hidden = !session;
+  if (authControls) authControls.hidden = Boolean(session);
+  if (authLoggedIntro) authLoggedIntro.hidden = !session;
+  if (authPanel) authPanel.classList.toggle("logged-in", Boolean(session));
 
-  if (!session) return;
+  if (!session) {
+    if (authControls) authControls.hidden = false;
+    setAuthPose("");
+    return;
+  }
+  setAuthPose("auth-done");
   sessionName.textContent = session.name;
   sessionEmail.textContent = session.email;
 }
+
+authInputs.forEach((input) => {
+  input.addEventListener("focus", () => {
+    if (input.id.toLowerCase().includes("password")) {
+      setPasswordPose(input);
+      return;
+    }
+    setAuthPose("auth-email-focus");
+  });
+
+  input.addEventListener("blur", () => {
+    window.setTimeout(() => {
+      if (!document.activeElement.closest(".auth-form") && !getAuthSession()) {
+        setAuthPose("");
+      }
+    }, 60);
+  });
+});
+
+passwordToggles.forEach((button) => {
+  button.addEventListener("click", () => {
+    const input = document.querySelector(`#${button.dataset.passwordToggle}`);
+    if (!input) return;
+
+    input.type = input.type === "password" ? "text" : "password";
+    button.textContent = input.type === "password" ? "看" : "藏";
+    input.focus();
+    setPasswordPose(input);
+  });
+});
+
+document.addEventListener("mousemove", (event) => {
+  if (!xiaoheiCharacter || document.body.classList.contains("auth-password-focus")) return;
+
+  const rect = xiaoheiCharacter.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+  const lookX = Math.max(-8, Math.min(8, (event.clientX - centerX) / 32));
+  const lookY = Math.max(-7, Math.min(7, (event.clientY - centerY) / 38));
+  xiaoheiCharacter.style.setProperty("--look-x", `${lookX}px`);
+  xiaoheiCharacter.style.setProperty("--look-y", `${lookY}px`);
+});
 
 authTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
@@ -185,11 +277,13 @@ if (registerForm) {
 
     if (password.length < 6) {
       setAuthFeedback("密码至少需要 6 位。", "error");
+      setAuthPose("auth-error");
       return;
     }
 
     if (users.some((user) => user.email === email)) {
       setAuthFeedback("这个邮箱已经注册过，可以直接登录。", "error");
+      setAuthPose("auth-error");
       return;
     }
 
@@ -198,7 +292,7 @@ if (registerForm) {
     saveAuthUsers(users);
     saveAuthSession(user);
     registerForm.reset();
-    setAuthFeedback(`欢迎，${name}。这一页已经写下你的名字。`, "success");
+    setAuthFeedback(`欢迎，${name}。`, "success");
   });
 }
 
@@ -212,6 +306,7 @@ if (loginForm) {
 
     if (!user) {
       setAuthFeedback("邮箱或密码不对，先检查一下再试。", "error");
+      setAuthPose("auth-error");
       return;
     }
 
@@ -223,7 +318,7 @@ if (loginForm) {
 
 if (qqLogin) {
   qqLogin.addEventListener("click", () => {
-    setAuthFeedback("QQ 登录入口已保留；真正接入时需要 QQ 互联应用、回调地址和后端换取 token。", "success");
+    setAuthFeedback("QQ 登录暂未开放。");
   });
 }
 
@@ -231,6 +326,7 @@ if (logoutButton) {
   logoutButton.addEventListener("click", () => {
     localStorage.removeItem(authSessionKey);
     renderAuthSession();
+    syncMessageIdentity();
     setAuthFeedback("已经退出登录。");
   });
 }

@@ -34,14 +34,14 @@
         <h1>写下你最喜欢的人物、妖怪，或那一集打动你的原因。</h1>
         <p>
           可以写下你喜欢的角色、想再看的故事，或者某一句让你记了很久的话。
-          留言会保存在当前浏览器里，再次打开时仍能看见。
         </p>
       </div>
     </section>
 
     <section class="message-board reveal">
       <form id="messageForm" class="message-form">
-        <label>
+        <div id="messageIdentity" class="message-identity" hidden></div>
+        <label id="messageNameField">
           昵称
           <input id="messageName" type="text" maxlength="16" placeholder="例如：喜欢猫咪老师的人" required>
         </label>
@@ -98,10 +98,6 @@
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <p>留言会保存在当前浏览器；图片素材参考：<a href="https://www.aniplex.co.jp/natsume/season7/" target="_blank" rel="noreferrer">Aniplex《夏目友人帐 漆》官方页面</a>。</p>
-  </footer>
 
   <script src="js/main.js"></script>
 </body>

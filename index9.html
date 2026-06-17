@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>夏目友人帐 | 登录</title>
-  <meta name="description" content="夏目友人帐主题网站的登录注册入口，可用邮箱在本地浏览器保存账号状态。">
+  <meta name="description" content="夏目友人帐主题网站登录页。">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="auth-body">
@@ -27,70 +27,73 @@
     </nav>
   </header>
 
-  <main class="page-main auth-page">
-    <section class="auth-hero reveal">
-      <div>
-        <p class="eyebrow">Your Page</p>
-        <h1>把喜欢的故事，留在自己的名字下面。</h1>
-        <p>
-          现在先把名字保存在当前浏览器里：邮箱注册和登录可以记录个人留言与收藏状态。
-          如果以后真的接入 QQ 或邮箱验证码登录，就需要后端服务来处理授权、验证码和账号安全。
-        </p>
-      </div>
-      <img src="media/images/friend-book-scene.png" alt="友人帐剧中画面">
-    </section>
-
+  <main class="page-main auth-page xiaohei-login">
     <section class="auth-shell reveal delay-1">
-      <aside class="auth-art">
-        <img src="media/images/madara-true-form.jpg" alt="斑的真身守护夏目">
-        <div class="auth-art-copy">
-          <span>Book of Friends</span>
-          <h2>不是简单的账号，而是一页属于你的友人帐。</h2>
-          <p>
-            登录后可以在浏览器里记住昵称。留言板、角色收藏、观看路线这些功能以后都可以围绕这个身份继续扩展。
-          </p>
+      <aside class="auth-art xiaohei-art" aria-label="罗小黑登录动画">
+        <div class="xiaohei-stage" id="xiaoheiStage">
+          <span class="floating-leaf leaf-one"></span>
+          <span class="floating-leaf leaf-two"></span>
+          <span class="floating-leaf leaf-three"></span>
+          <div class="xiaohei-window" id="xiaoheiCharacter">
+            <img class="xiaohei-state state-normal" src="media/images/luoxiaohei-login.png" alt="罗小黑">
+            <img class="xiaohei-state state-peek" src="media/images/luoxiaohei-login.png" alt="罗小黑偷看">
+            <img class="xiaohei-state state-cover" src="https://media.tenor.com/ysQ5CKyGJtgAAAAj/%E7%BD%97%E5%B0%8F%E9%BB%91.gif" alt="罗小黑遮眼">
+            <span class="peek-mask"></span>
+            <span class="xiaohei-spark spark-one"></span>
+            <span class="xiaohei-spark spark-two"></span>
+          </div>
+          <div class="xiaohei-shadow"></div>
         </div>
       </aside>
 
       <section class="auth-panel" aria-label="登录注册面板">
-        <div class="auth-tabs" role="tablist" aria-label="登录方式">
-          <button class="active" type="button" data-auth-tab="login">邮箱登录</button>
-          <button type="button" data-auth-tab="register">注册账号</button>
+        <div id="authLoggedIntro" class="auth-logged-intro" hidden>
+          <span>已登录</span>
+          <h2>欢迎回来。</h2>
+          <p>可以去留言板写下今天想留下的话。</p>
+          <a class="button primary" href="index6.html">去留言板</a>
         </div>
 
-        <form id="loginForm" class="auth-form" data-auth-panel="login">
-          <label>
-            邮箱
-            <input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
-          </label>
-          <label>
-            密码
-            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="输入你的密码" required>
-          </label>
-          <button class="form-button primary" type="submit">登录</button>
-        </form>
+        <div id="authControls" class="auth-controls">
+          <div class="auth-tabs" role="tablist" aria-label="登录方式">
+            <button class="active" type="button" data-auth-tab="login">邮箱登录</button>
+            <button type="button" data-auth-tab="register">注册账号</button>
+          </div>
 
-        <form id="registerForm" class="auth-form hidden" data-auth-panel="register">
-          <label>
-            昵称
-            <input id="registerName" type="text" maxlength="16" autocomplete="nickname" placeholder="例如：想见子狐的人" required>
-          </label>
-          <label>
-            邮箱
-            <input id="registerEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
-          </label>
-          <label>
-            密码
-            <input id="registerPassword" type="password" minlength="6" autocomplete="new-password" placeholder="至少 6 位" required>
-          </label>
-          <button class="form-button primary" type="submit">注册并登录</button>
-        </form>
+          <form id="loginForm" class="auth-form" data-auth-panel="login">
+            <label>
+              邮箱
+              <input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
+            </label>
+            <label>
+              密码
+              <span class="password-wrap">
+                <input id="loginPassword" type="password" autocomplete="current-password" placeholder="输入你的密码" required>
+                <button class="password-toggle" type="button" data-password-toggle="loginPassword">看</button>
+              </span>
+            </label>
+            <button class="form-button primary" type="submit">登录</button>
+          </form>
 
-        <div class="auth-divider"><span>或者</span></div>
-        <button id="qqLogin" class="qq-login" type="button">
-          <span>QQ</span>
-          使用 QQ 登录
-        </button>
+          <form id="registerForm" class="auth-form hidden" data-auth-panel="register">
+            <label>
+              昵称
+              <input id="registerName" type="text" maxlength="16" autocomplete="nickname" placeholder="例如：想见子狐的人" required>
+            </label>
+            <label>
+              邮箱
+              <input id="registerEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
+            </label>
+            <label>
+              密码
+              <span class="password-wrap">
+                <input id="registerPassword" type="password" minlength="6" autocomplete="new-password" placeholder="至少 6 位" required>
+                <button class="password-toggle" type="button" data-password-toggle="registerPassword">看</button>
+              </span>
+            </label>
+            <button class="form-button primary" type="submit">注册并登录</button>
+          </form>
+        </div>
 
         <p id="authFeedback" class="auth-feedback" aria-live="polite"></p>
 
@@ -105,25 +108,7 @@
       </section>
     </section>
 
-    <section class="auth-notes reveal">
-      <article>
-        <span>邮箱登录</span>
-        <p>当前版本只在浏览器本地保存账号，不会把信息发送到服务器。</p>
-      </article>
-      <article>
-        <span>QQ 登录</span>
-        <p>真实接入需要申请 QQ 互联应用、配置回调地址，并由后端换取 access token，纯静态页不能安全完成这一步。</p>
-      </article>
-      <article>
-        <span>后续扩展</span>
-        <p>登录状态可以继续和留言板、喜欢的角色、想看的季度、妖怪故事收藏关联起来。</p>
-      </article>
-    </section>
   </main>
-
-  <footer class="site-footer">
-    <p>图片素材参考《夏目友人帐》公开视觉资料；账号数据仅保存在当前浏览器。</p>
-  </footer>
 
   <script src="js/main.js"></script>
 </body>
